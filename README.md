@@ -198,7 +198,7 @@ This is the summed weighted logistic objective at `C=1`, with the intercept
 penalized (`intercept_scaling=1`). Differentiating its stationarity condition gives
 
 $$
-H\dot{\beta}^{*}=-r,\qquad
+H\dot{\beta}^{\ast}=-r,\qquad
 H=\nabla_{\beta}^{2}\mathcal{L},\qquad
 r=\left.\partial_t\nabla_{\beta}\mathcal{L}
 \right|_{\beta=\beta^{*}(t)}.
