@@ -23,6 +23,16 @@ the default branch. Code availability and local-only evidence are identified bel
 this is not a claim that all reported experiments are independently reproducible
 from a fresh clone.
 
+## Research highlights
+
+- **Controlled representation analysis:** Layer-wise probing of Qwen2.5-7B before and after LoRA adaptation, using family-grouped cross-validation and controls for template leakage, probe-fitting variability, feature scaling, and decision thresholds.
+- **Analytical probe sensitivity:** Derivation of the evolution of optimal regularized linear probes along a continuous model adaptation path, with a decomposition of angular response into gradient forcing, response gain, directional projection, and normalization.
+- **Numerical validation:** Implementation of matrix-free Hessian solves and forward-mode automatic differentiation, with finite-difference validation and 784 completed layer–target–strength sensitivity calculations.
+- **Behavioral interventions:** Controlled steering and selective adapter ablation experiments investigating the relationship between internal representations, explanatory framing, and expressed scientific stance.
+- **Systematic evaluation:** Reproducible experimental configurations, implementation-level validation tests, contextual annotation protocols, and reassessment of preliminary hypotheses.
+
+The project remains ongoing. Its mathematical and descriptive analyses are substantially more mature than its causal conclusions.
+
 ## Research questions
 
 - **Descriptive:** Where are stance and style labels decodable? How do paired
