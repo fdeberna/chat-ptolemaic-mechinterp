@@ -19,9 +19,7 @@ linearly recoverable internally**. Historical vocabulary or attribution need not
 constitute geocentric endorsement; a decodable feature need not drive generation.
 
 **Status: 9 December 2026.** This overview includes completed local analyses beyond
-the default branch. Code availability and local-only evidence are identified below;
-this is not a claim that all reported experiments are independently reproducible
-from a fresh clone.
+the default branch.
 
 ## Research highlights
 
@@ -30,8 +28,6 @@ from a fresh clone.
 - **Numerical validation:** Implementation of matrix-free Hessian solves and forward-mode automatic differentiation, with finite-difference validation and 784 completed layer–target–strength sensitivity calculations.
 - **Behavioral interventions:** Controlled steering and selective adapter ablation experiments investigating the relationship between internal representations, explanatory framing, and expressed scientific stance.
 - **Systematic evaluation:** Reproducible experimental configurations, implementation-level validation tests, contextual annotation protocols, and reassessment of preliminary hypotheses.
-
-The project remains ongoing. Its mathematical and descriptive analyses are substantially more mature than its causal conclusions.
 
 ## Research questions
 
@@ -202,9 +198,10 @@ This is the summed weighted logistic objective at `C=1`, with the intercept
 penalized (`intercept_scaling=1`). Differentiating its stationarity condition gives
 
 $$
-H\dot\beta^*=-r,\qquad
-H=\nabla_\beta^2\mathcal L,\qquad
-r=\left.\partial_t\nabla_\beta\mathcal L\right|_{\beta=\beta^*(t)}.
+H\dot{\beta}^{*}=-r,\qquad
+H=\nabla_{\beta}^{2}\mathcal{L},\qquad
+r=\left.\partial_t\nabla_{\beta}\mathcal{L}
+\right|_{\beta=\beta^{*}(t)}.
 $$
 
 The positive-definite regularized Hessian determines how the optimum responds to
