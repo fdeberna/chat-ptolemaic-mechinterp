@@ -1,6 +1,6 @@
 # chat-ptolemaic-mechinterp
 
-Independent, ongoing research into how domain adaptation changes a language model's
+Ongoing research into how domain adaptation changes a language model's
 explanatory framing, expressed scientific stance, and internal representations.
 This project compares **Qwen2.5-7B and its historical-astronomy LoRA adapter**, combining
 controlled linear probes, sensitivity analysis along a continuous adaptation path,
