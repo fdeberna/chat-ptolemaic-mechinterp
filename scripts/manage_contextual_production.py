@@ -36,8 +36,9 @@ def save_tracker(tracker):
 
 
 def context(batch):
-    if batch not in {f'batch_{i:02d}' for i in range(1, 21)}:
-        raise ValueError('Only production batches 01 through 20 are authorized')
+    approval = read(RELEASE/'approval.json')
+    if approval.get('status') != 'APPROVED_FOR_ANNOTATION' or batch not in approval['approved_batches']:
+        raise ValueError('Batch is not authorized in this campaign approval')
     entry = next(r for r in read(BASE/'handoff_index.json') if r['batch'] == batch+'.jsonl')
     if entry['status'] != 'APPROVED_FOR_ANNOTATION':
         raise ValueError('Batch is not approved for annotation')
@@ -52,6 +53,13 @@ def context(batch):
     if sha(packet/'packet_manifest.json') != entry['packet_manifest_sha256']:
         raise ValueError('Canonical manifest mismatch')
     return entry, tracker, row, packet
+
+
+def configure_campaign(base):
+    """Select an explicitly prepared campaign; preserve the legacy default layout."""
+    global BASE, RELEASE
+    BASE = base.expanduser().absolute()
+    RELEASE = BASE/'release'
 
 
 def start(batch, workspace):
@@ -127,8 +135,12 @@ def main():
     p.add_argument('--batch', required=True)
     p.add_argument('--workspace', required=True, type=Path)
     p.add_argument('--validation-report', help='Collection only: alternate successful report filename after a retry')
+    p.add_argument('--campaign-root', type=Path,
+                   help='Optional campaign with handoff_index.json, packets/ and release/; defaults to original production')
     args = p.parse_args()
     try:
+        if args.campaign_root:
+            configure_campaign(args.campaign_root)
         if args.action == 'start' and args.validation_report:
             raise ValueError('--validation-report applies only to collect')
         result = start(args.batch, args.workspace) if args.action == 'start' else collect(args.batch, args.workspace, args.validation_report)
