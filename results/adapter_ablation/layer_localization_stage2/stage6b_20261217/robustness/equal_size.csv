@@ -1,0 +1,7 @@
+window,outcome,active,prefix,suffix,estimate
+full_answer,modern,10,E10,L18,-0.2916666666666667
+full_answer,modern,14,E14,L14,-0.041666666666666664
+full_answer,modern,18,E18,L10,-0.25
+full_answer,premodern,10,E10,L18,0.08333333333333333
+full_answer,premodern,14,E14,L14,-0.08333333333333333
+full_answer,premodern,18,E18,L10,0.08333333333333333
