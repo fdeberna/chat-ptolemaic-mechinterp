@@ -33,7 +33,18 @@ env/
 /.cache/huggingface/
 
 # Generated experiment outputs
-results/*
+# Ignore result files by default
+/results/**/*
+
+# Allow Git to traverse result directories
+!/results/**/
+
+# Track scientific documentation
+!/results/**/*.md
+
+# Final behavioral localization results
+!/results/adapter_ablation/layer_localization_stage2/stage6b_20261217/**/*.csv
+!/results/adapter_ablation/layer_localization_stage2/stage6b_20261217/**/*.svg
 
 # Keep explicit placeholders
 !results/.gitkeep
