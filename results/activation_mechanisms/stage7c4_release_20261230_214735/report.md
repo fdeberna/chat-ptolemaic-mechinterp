@@ -1,0 +1,28 @@
+# Stage 7C.4 · Mandatory stop for investigator review
+
+**Production is blocked.** On s7_01_01, A=0 and B=0, the R alias D0_00 and K_00 produced different raw block-7 tensor hashes. The comparison halted after six of 390 scheduled technical calls. No prompt completed every background. No scientific answers, annotation packets or selective rerolls were made.
+
+## Why the check failed
+
+The sealed Stage 7C.2 technical.py line 61 compares block7_sha directly. The new amendment changes only the incremental cross-path screen. The matched prefill identity remains mandatory. The old numerical state test uses exact floating-point value equality, which gives equal results for +0 and −0. Hashing the native bytes distinguishes them.
+
+At zero-based [batch 0, position 19, hidden coordinate 1179], the recipient baseline was −0.0452880859375 and the donor difference was +0.0452880859375. The locked FP64 operation m₀ × (δ₀ / m₀) followed by baseline addition left −6.938893903907228e−18. The single native cast gave −0 (0x8000). Native C-on returned +0 (0x0000). Reconstructing these two tensors on CPU reproduced both recorded GPU hashes. This was the only unequal FP16 encoding in the pair. Its numerical absolute difference is zero.
+
+This is a conflict between the intended exact diagonal alias and its representation in the existing implementation. The design identifies the diagonal with natural h₀₁. The inherited D0 engine delivers the reconstructed cast. No tensor was canonicalized and no gate was relaxed. The [CPU diagnostic](signed_zero_diagnostic.csv) found nine such coordinates across seven of the 15 A=0 diagonals. Only the first pair was tested on GPU. The mismatch exists before incremental decoding and is separate from the Stage 7C.3 issue.
+
+**Decision needed.** The most direct prospective repair is to specify the archived native h₀₁ bytes as authoritative for D0 at A=0, after independently checking that the unchanged FP64 reconstruction agrees exactly in value and that any byte differences are confined to zero signs. This would retain the byte identity gate and use the same physical tensor for both roles. It would change the delivery implementation and requires explicit investigator approval and a new validation run. It has not been applied.
+
+## Status against the ten readiness questions
+
+1. **Archived states.** All 15 prompt IDs, texts, tokens, topics and 120 ADM states passed the original CPU value checks. All six additional synthetic states per prompt were checked against the transplant archive and two diagonals against natural endpoints. The 60 fixed-origin states include both directions and both operating points. Byte identity of the A=0 diagonal failed as described above. The CPU fields exact_adm and archive_exact refer to torch.equal, not byte equality.
+2. **Mandatory prefill identities.** Failed. O/U and K/P passed at the first background. R/K failed the boundary digest. All six calls delivered their individual targets exactly and first logits matched the corresponding Stage 7B archives. Cached pair comparisons are separate from these archived cache-free comparisons.
+3. **R/K history isolation.** Unestablished. First logits matched and the lower four cache layers matched. Whole cache hashes differed. Candidate counts and upper-cache comparisons were local variables when the assertion fired, so those details cannot be recovered from the surviving hashes. No inference is made about the location of the cache differences.
+4. **K/P phase isolation.** Verified only in the first background and the neutral fixture. The panel K and P prefill and sampler inputs matched for both seeds. K disabled 21 candidate branches before the first forced step while P kept them active. Actual sampled first-ID equality was checked on neutral32 only, without an astronomy draw.
+5. **Native numerical gates.** All 120 state checks and 60 norm pairs passed unchanged. This does not override the separate byte-level failure.
+6. **Flags.** All 240 archived rows were copied byte-for-byte and reconciled. All 60 fixed-origin B-specific rows remain, including the two flagged unique comparisons on s7_05_01. No token removal or prompt exclusion occurred.
+7. **Amendment.** Applied prospectively for the locked native cached estimand. The historical 104 incremental screen misses remain failed. No replacement tolerance, cross-path calibration or alteration of historical files occurred.
+8. **Release.** Not ready. The 22-arm schedule, record IDs, private allocation and schema are frozen drafts. The release gate is closed. The production launcher was not finalized after the mandatory stop.
+9. **Planning estimate.** About 7.72 GPU hours for 660 capped generations using the prior 42.05 seconds per full fixture answer and the new 51.51-second load. This excludes future compatibility work, factor hashing, storage and review. The six bounded calls took 0.61–0.73 seconds each and cannot establish production throughput. Observed peaks were 5.60 GiB allocated, 6.09 GiB reserved and 4.02 GiB host RSS. Minimum sampled free device memory was 836 MiB. Provision additional host headroom and at least 1 GiB disk for text and trace records, receipts and temporary files. These are partial observations and planning allowances.
+10. **Blockers.** Resolve the signed-zero identity issue, repeat complete validation in a separately authorized release, verify the outstanding cache relations and session-end digest, and finish and test the runner and restart safeguards before any production authorization.
+
+See [failure capture](failure.json), [identity records](prefill_identity_checks.csv), [test report](test_report.md), [amendment](validation_policy_amendment.md) and [resource measurements](measured_resource_budget.json).

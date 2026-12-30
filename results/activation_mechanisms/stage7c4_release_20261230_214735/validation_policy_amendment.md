@@ -1,0 +1,11 @@
+# Stage 7C.4 prospective validation amendment
+
+The investigator explicitly approved this amendment in the Stage 7C.4 instruction before panel validation. It changes the future release rule only. It grants bounded technical validation and release preparation, not authority to generate scientific answers.
+
+The estimand is the distribution of responses under the locked native cached inference procedure only. It is conditional on the archived Qwen revision and astronomy LoRA, quantization, precision, placement, installed package versions, device, prompt IDs, sampler, seeds, cache lifecycle, adapter schedule and native state construction. A different computational path or stack requires separate review.
+
+The historical elementwise raw-logit comparison at atol = rtol = 1e−5 remains failed on 104/104 incremental comparisons. Stage 7C.3 reproduced the misses, including natural controls, and located shape-sensitive arithmetic upstream of the intervention. The incremental full-prefix comparison is now diagnostic only. No new tolerance is defined, no calibration is authorized and there is no assertion of numerical or semantic interchangeability. No earlier record or threshold is changed.
+
+Keep exact same-path replay, native intervention delivery, unchanged-input equivalence, previous KV retention, matched prefill identities, mask and phase execution, token positions, attention masks and cache lengths, cleanup on exceptions, factor integrity, locked state-level gates and every frozen reporting flag. Require the exact cached natural block-7 anchors for archived tensor compatibility. Record archived cache-free first-logit comparisons separately. Never use approximate comparisons to excuse an exact identity failure. No requirement that candidate history differences be nonzero. Preserve all failures and stop for investigator review on a mandatory miss.
+
+Stage 7C.4 uses the existing 7C.2 cached engine and unmodified generation preset. Additional checks observe delivery and finite states. The scientific schedule remains 22 conditions, 15 prompts, two indices, entirely new answers, v2.1 reviews and unchanged 7C.1 estimands. This rule cannot establish semantic mediation, eliminate rounding error or validate another hardware configuration.
